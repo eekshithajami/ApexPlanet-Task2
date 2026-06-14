@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task-2 Contact Form</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+
+        .container{
+            width: 350px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, textarea{
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button{
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .grid-container{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card{
+            background: lightblue;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        @media(max-width:768px){
+            .grid-container{
+                grid-template-columns: 1fr;
+            }
+        }
+
+        #taskInput{
+            width: 70%;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        #addBtn{
+            width: 25%;
+        }
+
+        li{
+            margin-top: 10px;
+            list-style: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Contact Form</h2>
+
+    <form id="contactForm">
+
+        <input type="text" id="name" placeholder="Enter Name"><br>
+
+        <input type="email" id="email" placeholder="Enter Email"><br>
+
+        <input type="tel" id="phone" placeholder="Enter Phone Number"><br>
+
+        <textarea id="message" placeholder="Enter Message"></textarea><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+
+    <h2>Our Services</h2>
+
+    <div class="grid-container">
+
+        <div class="card">Web Design</div>
+        <div class="card">HTML</div>
+        <div class="card">JavaScript</div>
+
+    </div>
+
+
+    <h2>To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter a task">
+
+    <button id="addBtn">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+
+</div>
+
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+
+    if(name === ""){
+        alert("Please enter your name");
+        return;
+    }
+
+
+    if(email === "" || !email.includes("@")){
+        alert("Please enter a valid email");
+        return;
+    }
+
+
+    if(message === ""){
+        alert("Please enter a message");
+        return;
+    }
+
+
+    alert("Form Submitted Successfully!");
+
+});
+
+
+
+let addBtn = document.getElementById("addBtn");
+
+let taskInput = document.getElementById("taskInput");
+
+let taskList = document.getElementById("taskList");
+
+
+
+addBtn.addEventListener("click", function(){
+
+
+    if(taskInput.value === ""){
+
+        alert("Enter a task");
+        return;
+
+    }
+
+
+    let li = document.createElement("li");
+
+    li.textContent = taskInput.value;
+
+
+
+    let deleteBtn = document.createElement("button");
+
+    deleteBtn.textContent = "Delete";
+
+
+    deleteBtn.onclick = function(){
+
+        li.remove();
+
+    };
+
+
+    li.appendChild(deleteBtn);
+
+    taskList.appendChild(li);
+
+
+    taskInput.value = "";
+
+
+});
+
+
+</script>
+
+
+</body>
+</html>
